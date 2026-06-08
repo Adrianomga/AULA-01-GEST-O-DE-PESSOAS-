@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pessoas: Recursos ou Parceiras?</title>
+  <style>
+    :root{
+      --bg:#f4f6f8;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --primary:#0f766e;
+      --primary2:#115e59;
+      --danger:#b91c1c;
+      --warning:#b45309;
+      --good:#15803d;
+      --line:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(135deg,#f4f6f8,#e8f3f1);
+      color:var(--text);
+    }
+    header{
+      background:#111827;
+      color:white;
+      padding:24px 18px;
+      text-align:center;
+    }
+    header h1{margin:0;font-size:28px}
+    header p{margin:8px auto 0;max-width:900px;color:#d1d5db;line-height:1.45}
+    main{max-width:1100px;margin:24px auto;padding:0 16px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:22px;
+      box-shadow:0 8px 24px rgba(0,0,0,.08);
+      margin-bottom:18px;
+    }
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}}
+    h2{margin-top:0}
+    .btn{
+      border:0;
+      background:var(--primary);
+      color:white;
+      padding:13px 18px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:15px;
+    }
+    .btn:hover{background:var(--primary2)}
+    .btn.secondary{background:#374151}
+    .btn.light{background:#e5e7eb;color:#111827}
+    .option{
+      width:100%;
+      text-align:left;
+      margin:9px 0;
+      padding:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:15px;
+      line-height:1.35;
+    }
+    .option:hover{border-color:var(--primary);background:#f0fdfa}
+    .hidden{display:none}
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#ccfbf1;
+      color:#134e4a;
+      font-weight:700;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+    .meters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:700px){.meters{grid-template-columns:1fr}}
+    .meter label{font-weight:700;font-size:14px}
+    .bar{
+      height:16px;
+      background:#e5e7eb;
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:6px;
+    }
+    .fill{height:100%;width:50%;background:var(--primary);transition:.3s}
+    .feedback{
+      padding:14px;
+      border-left:5px solid var(--primary);
+      background:#f9fafb;
+      border-radius:10px;
+      line-height:1.5;
+    }
+    .scoreBox{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+      margin-top:15px;
+    }
+    @media(max-width:800px){.scoreBox{grid-template-columns:1fr 1fr}}
+    .score{
+      border:1px solid var(--line);
+      padding:14px;
+      border-radius:14px;
+      background:#fafafa;
+      text-align:center;
+    }
+    .score strong{display:block;font-size:24px;margin-top:5px}
+    .caseTitle{font-size:22px;margin:8px 0 8px}
+    .small{color:var(--muted);font-size:14px;line-height:1.45}
+    .finalType{
+      font-size:26px;
+      font-weight:800;
+      margin:8px 0 12px;
+      color:var(--primary2);
+    }
+    textarea{
+      width:100%;
+      min-height:100px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px;
+      font-size:15px;
+    }
+    .footerNote{
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+      margin:20px 0;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Pessoas: Recursos ou Parceiras?</h1>
+  <p>Desafio interativo para a Aula 01 de Gestão de Pessoas e Desenvolvimento de Equipes. O objetivo é tomar decisões como gestor e perceber como cada escolha afeta clima, produtividade, inovação e retenção.</p>
+</header>
+
+<main>
+  <section id="intro" class="card">
+    <span class="pill">Aula 01 · Pessoas como diferencial competitivo</span>
+    <h2>Desafio: você assumiu a gestão de uma empresa em crise</h2>
+    <p>A empresa tem bons produtos, tecnologia e estrutura, mas os resultados estão caindo porque as pessoas não se sentem escutadas, reconhecidas ou integradas aos objetivos organizacionais.</p>
+    <p><strong>Sua missão:</strong> tomar decisões e descobrir se sua gestão trata as pessoas como simples recursos ou como parceiras estratégicas da organização.</p>
+    <button class="btn" onclick="startGame()">Começar desafio</button>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="card">
+      <div class="grid">
+        <div>
+          <span class="pill" id="roundInfo">Situação 1 de 8</span>
+          <h2 class="caseTitle" id="caseTitle"></h2>
+          <p id="caseText"></p>
+          <div id="options"></div>
+        </div>
+        <div>
+          <h2>Indicadores da empresa</h2>
+          <div class="meters">
+            <div class="meter"><label>Clima organizacional</label><div class="bar"><div class="fill" id="clima"></div></div></div>
+            <div class="meter"><label>Produtividade</label><div class="bar"><div class="fill" id="produtividade"></div></div></div>
+            <div class="meter"><label>Inovação</label><div class="bar"><div class="fill" id="inovacao"></div></div></div>
+            <div class="meter"><label>Retenção de talentos</label><div class="bar"><div class="fill" id="retencao"></div></div></div>
+          </div>
+          <div class="scoreBox">
+            <div class="score">Clima<strong id="vClima">50</strong></div>
+            <div class="score">Produtividade<strong id="vProd">50</strong></div>
+            <div class="score">Inovação<strong id="vInov">50</strong></div>
+            <div class="score">Retenção<strong id="vRet">50</strong></div>
+          </div>
+          <p class="small">Acompanhe os indicadores ao longo do desafio. Cada decisão interfere na forma como a empresa valoriza, desenvolve e integra as pessoas ao negócio.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="feedbackCard">
+      <h2>Feedback da decisão</h2>
+      <div class="feedback" id="feedback"></div>
+      <br>
+      <button class="btn" onclick="nextCase()">Próxima situação</button>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <span class="pill">Resultado final</span>
+    <h2>Sua abordagem de gestão foi:</h2>
+    <div class="finalType" id="finalType"></div>
+    <p id="finalText"></p>
+
+    <h2>Reflexão final</h2>
+    <p>Agora responda: quais decisões aproximaram a empresa de uma gestão estratégica de pessoas? Quais decisões ainda tratavam pessoas como recursos?</p>
+    <textarea placeholder="Escreva aqui sua reflexão: o que a empresa deve mudar nos próximos 30 dias?"></textarea>
+    <br><br>
+    <button class="btn" onclick="window.print()">Imprimir ou salvar resposta em PDF</button>
+    <button class="btn light" onclick="restart()">Recomeçar</button>
+  </section>
+
+  <section class="card">
+    <h2>Objetivo da atividade</h2>
+    <p>Esta atividade ajuda você a aplicar os conceitos da Aula 01 em situações práticas de gestão. Ao final, observe se suas escolhas trataram as pessoas como recursos ou como parceiras estratégicas da organização.</p>
+  </section>
+
+  <div class="footerNote">Prof. Adriano Oliveira · Gestão de Pessoas e Desenvolvimento de Equipes</div>
+</main>
+
+<script>
+const cases = [
+  {
+    title:"1. Ideias ignoradas",
+    text:"Os colaboradores dizem que têm sugestões para melhorar o atendimento, mas relatam que a liderança nunca escuta. O que você faz?",
+    options:[
+      {t:"Crio uma rotina curta de escuta e priorizo ideias que possam melhorar o trabalho e o atendimento.", d:{clima:12,produtividade:8,inovacao:14,retencao:8}, f:"Boa decisão. Quando a organização escuta as pessoas, ela deixa de tratá-las apenas como executoras de tarefas e passa a reconhecer conhecimento, experiência e inteligência presentes no trabalho."},
+      {t:"Mantenho as decisões concentradas na chefia, porque ouvir todos pode atrasar o processo.", d:{clima:-12,produtividade:-4,inovacao:-10,retencao:-8}, f:"Essa decisão reforça uma visão tradicional, baseada em controle e subordinação. Pode até parecer mais rápida no início, mas reduz participação, inovação e comprometimento."},
+      {t:"Peço sugestões, mas não dou retorno sobre nenhuma delas.", d:{clima:-8,produtividade:-2,inovacao:2,retencao:-6}, f:"Ouvir sem dar retorno gera frustração. Participação exige diálogo, resposta e clareza sobre o que será ou não aplicado."}
+    ]
+  },
+  {
+    title:"2. Atrasos recorrentes",
+    text:"Uma equipe apresenta atrasos frequentes. A causa parece ser desorganização entre setores e excesso de retrabalho.",
+    options:[
+      {t:"Reúno a equipe para mapear causas, reorganizar responsabilidades e combinar metas compartilhadas.", d:{clima:10,produtividade:12,inovacao:6,retencao:6}, f:"Boa decisão. A organização funciona como sistema social integrado: pessoas, objetivo comum, divisão do trabalho, coordenação e liderança precisam estar conectados."},
+      {t:"Aplico advertência geral para mostrar autoridade.", d:{clima:-12,produtividade:-6,inovacao:-8,retencao:-8}, f:"A punição geral pode aumentar medo, mas não resolve a causa do problema. Gestão de pessoas exige entender processos, relações e responsabilidades."},
+      {t:"Troco algumas pessoas sem analisar o processo.", d:{clima:-8,produtividade:-4,inovacao:-4,retencao:-12}, f:"Substituir pessoas sem diagnóstico pode mascarar o problema. Muitas falhas são resultado de coordenação ruim, comunicação frágil ou metas pouco claras."}
+    ]
+  },
+  {
+    title:"3. Treinamento ou cobrança?",
+    text:"A empresa implantou um novo sistema, mas parte da equipe tem dificuldade para usar a tecnologia.",
+    options:[
+      {t:"Organizo treinamento prático e apoio entre colegas para acelerar a adaptação.", d:{clima:8,produtividade:12,inovacao:10,retencao:6}, f:"Boa decisão. O fator humano é estratégico porque a adoção de tecnologias depende das pessoas. Sem preparo, a tecnologia não gera resultado."},
+      {t:"Cobro mais produtividade imediatamente, pois o sistema já foi comprado.", d:{clima:-10,produtividade:-8,inovacao:-8,retencao:-6}, f:"Comprar tecnologia não basta. A empresa precisa desenvolver pessoas para transformar recursos em desempenho."},
+      {t:"Deixo cada um aprender sozinho, sem acompanhamento.", d:{clima:-5,produtividade:-5,inovacao:0,retencao:-4}, f:"Autonomia é importante, mas abandono não é autonomia. Gestão estratégica combina responsabilidade com suporte."}
+    ]
+  },
+  {
+    title:"4. Metas da empresa x objetivos pessoais",
+    text:"A empresa quer aumentar produtividade, mas os colaboradores pedem melhor qualidade de vida e reconhecimento.",
+    options:[
+      {t:"Busco alinhar metas organizacionais com condições de trabalho, reconhecimento e diálogo sobre prioridades.", d:{clima:12,produtividade:10,inovacao:5,retencao:10}, f:"Boa decisão. Pessoas e organizações têm objetivos diferentes, mas interdependentes. O gestor precisa buscar conciliação entre resultados e necessidades humanas."},
+      {t:"Ignoro as demandas individuais, porque o foco deve ser apenas o resultado financeiro.", d:{clima:-14,produtividade:-6,inovacao:-4,retencao:-12}, f:"Essa visão reduz pessoas a meios de produção. No longo prazo, pode prejudicar clima, permanência e desempenho."},
+      {t:"Atendo todos os pedidos sem avaliar impacto no negócio.", d:{clima:6,produtividade:-8,inovacao:0,retencao:4}, f:"Cuidar de pessoas não significa abandonar os objetivos organizacionais. Gestão exige equilíbrio entre necessidades individuais e sustentabilidade da empresa."}
+    ]
+  },
+  {
+    title:"5. Conflito entre setores",
+    text:"Vendas culpa o estoque, o estoque culpa compras, e compras culpa o fornecedor. O cliente final está insatisfeito.",
+    options:[
+      {t:"Promovo uma reunião de integração para alinhar fluxo, responsabilidades e objetivo comum.", d:{clima:9,produtividade:12,inovacao:5,retencao:5}, f:"Boa decisão. Equipes precisam compreender que o resultado é coletivo. Coordenação e liderança servem para integrar esforços e reduzir disfunções."},
+      {t:"Escolho um setor culpado para servir de exemplo.", d:{clima:-10,produtividade:-6,inovacao:-5,retencao:-7}, f:"Culpar um setor pode aumentar defesa e conflito. O foco deve ser entender a interdependência entre áreas."},
+      {t:"Peço que cada setor resolva sozinho sua parte.", d:{clima:-4,produtividade:-5,inovacao:-3,retencao:-3}, f:"Quando o problema é sistêmico, cada área agir isoladamente tende a manter o conflito. Integração é parte central da gestão."}
+    ]
+  },
+  {
+    title:"6. Funcionário com alto potencial",
+    text:"Uma colaboradora demonstra criatividade e conhecimento, mas está limitada a tarefas repetitivas.",
+    options:[
+      {t:"Dou espaço para ela participar de melhorias, aprender novas atividades e contribuir com a equipe.", d:{clima:8,produtividade:8,inovacao:12,retencao:10}, f:"Boa decisão. Pessoas como parceiras são fornecedoras de conhecimento, competências, inteligência e talento, não apenas mão de obra."},
+      {t:"Mantenho tudo como está, porque ela foi contratada para aquela tarefa.", d:{clima:-7,produtividade:-2,inovacao:-10,retencao:-8}, f:"Essa decisão prende a pessoa ao cargo e reduz o aproveitamento das competências. É uma visão mais próxima de pessoas como recursos."},
+      {t:"Aumento as tarefas dela sem reconhecimento ou desenvolvimento.", d:{clima:-8,produtividade:2,inovacao:-4,retencao:-10}, f:"Aproveitar talento não é apenas aumentar carga de trabalho. É preciso desenvolvimento, reconhecimento e sentido."}
+    ]
+  },
+  {
+    title:"7. Papel do RH",
+    text:"A diretoria vê o RH apenas como setor de folha, documentos e contratação.",
+    options:[
+      {t:"Defendo que o RH também participe de decisões estratégicas sobre pessoas, cultura, desempenho e desenvolvimento.", d:{clima:8,produtividade:9,inovacao:7,retencao:8}, f:"Boa decisão. A gestão de pessoas não é apenas operacional. Ela apoia decisões, políticas, desenvolvimento, retenção e desempenho organizacional."},
+      {t:"Aceito que RH seja apenas burocrático, porque estratégia é papel da diretoria.", d:{clima:-4,produtividade:-5,inovacao:-6,retencao:-5}, f:"Essa decisão reduz o papel da gestão de pessoas. O RH estratégico conecta pessoas aos objetivos do negócio."},
+      {t:"Elimino processos administrativos e foco apenas em motivação.", d:{clima:3,produtividade:-8,inovacao:2,retencao:0}, f:"Também não é adequado. O RH precisa cumprir rotinas administrativas, mas não pode se limitar a elas."}
+    ]
+  },
+  {
+    title:"8. Resultado final da crise",
+    text:"A empresa precisa decidir sua prioridade para os próximos meses.",
+    options:[
+      {t:"Criar um plano de ação integrando metas, pessoas, desenvolvimento, liderança e acompanhamento dos resultados.", d:{clima:12,produtividade:12,inovacao:8,retencao:10}, f:"Excelente fechamento. Gestão de pessoas estratégica transforma pessoas em diferencial competitivo porque conecta competências, objetivos e resultados."},
+      {t:"Focar só em cortar custos e exigir mais desempenho com a mesma estrutura.", d:{clima:-12,produtividade:-8,inovacao:-7,retencao:-12}, f:"Cortar custos pode ser necessário em alguns contextos, mas, isoladamente, não constrói comprometimento, desenvolvimento ou vantagem competitiva."},
+      {t:"Fazer uma palestra motivacional e manter a estrutura igual.", d:{clima:2,produtividade:-3,inovacao:0,retencao:-2}, f:"Motivação sem mudança de gestão tende a ter efeito curto. O desafio é transformar práticas, liderança e processos."}
+    ]
+  }
+];
+
+let current = 0;
+let scores = {clima:50, produtividade:50, inovacao:50, retencao:50};
+
+function clamp(n){return Math.max(0, Math.min(100, n));}
+
+function updateMeters(){
+  document.getElementById("clima").style.width = scores.clima+"%";
+  document.getElementById("produtividade").style.width = scores.produtividade+"%";
+  document.getElementById("inovacao").style.width = scores.inovacao+"%";
+  document.getElementById("retencao").style.width = scores.retencao+"%";
+  document.getElementById("vClima").innerText = scores.clima;
+  document.getElementById("vProd").innerText = scores.produtividade;
+  document.getElementById("vInov").innerText = scores.inovacao;
+  document.getElementById("vRet").innerText = scores.retencao;
+}
+
+function startGame(){
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  renderCase();
+}
+
+function renderCase(){
+  document.getElementById("feedbackCard").classList.add("hidden");
+  const c = cases[current];
+  document.getElementById("roundInfo").innerText = `Situação ${current+1} de ${cases.length}`;
+  document.getElementById("caseTitle").innerText = c.title;
+  document.getElementById("caseText").innerText = c.text;
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+  c.options.forEach((op, idx)=>{
+    const b = document.createElement("button");
+    b.className = "option";
+    b.innerText = op.t;
+    b.onclick = ()=>choose(idx);
+    options.appendChild(b);
+  });
+  updateMeters();
+}
+
+function choose(idx){
+  const op = cases[current].options[idx];
+  Object.keys(op.d).forEach(k => scores[k] = clamp(scores[k] + op.d[k]));
+  updateMeters();
+  document.getElementById("feedback").innerText = op.f;
+  document.getElementById("feedbackCard").classList.remove("hidden");
+  document.querySelectorAll(".option").forEach(b => b.disabled = true);
+}
+
+function nextCase(){
+  current++;
+  if(current >= cases.length){
+    showResult();
+  }else{
+    renderCase();
+  }
+}
+
+function showResult(){
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  const avg = Math.round((scores.clima + scores.produtividade + scores.inovacao + scores.retencao)/4);
+  let type, text;
+  if(avg >= 75){
+    type = "Gestão estratégica de pessoas";
+    text = "Sua gestão reconheceu as pessoas como parceiras da organização. As decisões buscaram alinhar objetivos, desenvolver competências, integrar equipes e gerar resultados sustentáveis.";
+  }else if(avg >= 55){
+    type = "Gestão em transição";
+    text = "Sua gestão teve boas decisões, mas ainda manteve alguns traços tradicionais. A empresa está no caminho, porém precisa fortalecer participação, desenvolvimento, liderança e integração.";
+  }else{
+    type = "Gestão tradicional e mecanicista";
+    text = "Sua gestão tratou as pessoas mais como recursos do que como parceiras. O foco excessivo em controle, cobrança e decisões centralizadas reduziu clima, inovação e retenção.";
+  }
+  document.getElementById("finalType").innerText = type + " · média " + avg + "/100";
+  document.getElementById("finalText").innerText = text;
+}
+
+function restart(){
+  current = 0;
+  scores = {clima:50, produtividade:50, inovacao:50, retencao:50};
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("intro").classList.remove("hidden");
+  updateMeters();
+}
+</script>
+</body>
+</html>
